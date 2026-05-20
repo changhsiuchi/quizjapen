@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一課 ・ だいいっか ・ Lesson 1 練習工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#f4ecdc;
+    --washi-2:#ebe1cc;
+    --paper:#fbf6ea;
+    --ink:#1f1a18;
+    --ink-soft:#4a423d;
+    --ink-dim:#8a7f76;
+    --shu:#c0392b;        /* 朱色 vermilion */
+    --shu-deep:#8a2a20;
+    --indigo:#2d4a6b;     /* 藍墨 */
+    --moss:#6b7a4f;       /* 苔色 */
+    --gold:#a07d2a;
+    --line:#d8cbb0;
+    --line-2:#c4b594;
+    --green:#4e7f4e;
+    --red:#b53a2a;
+    --shadow:0 1px 0 rgba(0,0,0,.03), 0 8px 24px -12px rgba(31,26,24,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--washi);color:var(--ink);font-family:'Noto Serif TC','Shippori Mincho',serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{
+    background-image:
+      radial-gradient(circle at 12% 6%, rgba(192,57,43,.04), transparent 40%),
+      radial-gradient(circle at 88% 90%, rgba(45,74,107,.05), transparent 45%),
+      repeating-linear-gradient(45deg, rgba(138,127,118,.02) 0 2px, transparent 2px 12px);
+    min-height:100vh;
+  }
+  .container{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+
+  /* Header */
+  header{
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;margin-bottom:24px;position:relative;
+  }
+  header::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:120px;height:3px;background:var(--shu);
+  }
+  .kanji-title{font-family:'Shippori Mincho',serif;font-size:11px;letter-spacing:.4em;color:var(--shu);text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  h1{font-family:'Shippori Mincho',serif;font-weight:600;font-size:36px;line-height:1.2;color:var(--ink);margin-bottom:6px}
+  .subtitle{color:var(--ink-soft);font-size:14px;font-family:'Crimson Pro',serif;font-style:italic}
+  .subtitle .sep{margin:0 10px;color:var(--ink-dim)}
+
+  /* Voice control bar */
+  .voice-bar{
+    margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    background:var(--paper);padding:10px 14px;border:1px solid var(--line);border-radius:2px;
+    font-size:13px;
+  }
+  .voice-bar label{color:var(--ink-soft);font-family:'Crimson Pro',serif;display:flex;align-items:center;gap:8px}
+  .voice-bar select,.voice-bar input[type=range]{font-family:inherit;font-size:13px}
+  .voice-bar select{background:var(--washi);border:1px solid var(--line-2);padding:4px 8px;color:var(--ink);max-width:240px}
+  #voiceStatus{color:var(--ink-dim);font-size:12px;font-family:'JetBrains Mono',monospace}
+  .voice-bar input[type=range]{accent-color:var(--shu);width:120px}
+  .rate-val{font-family:'JetBrains Mono',monospace;color:var(--ink-soft);font-size:12px;min-width:32px}
+
+  /* Tab navigation */
+  nav.tabs{
+    display:flex;flex-wrap:wrap;gap:0;margin-bottom:28px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--washi);z-index:50;
+    padding-top:6px;
+  }
+  nav.tabs button{
+    flex:1;min-width:120px;background:transparent;border:none;cursor:pointer;
+    padding:14px 10px 12px;font-family:'Shippori Mincho','Noto Serif TC',serif;
+    font-size:15px;color:var(--ink-dim);position:relative;letter-spacing:.05em;
+    transition:color .2s;
+  }
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button.active{color:var(--shu);font-weight:600}
+  nav.tabs button.active::after{
+    content:"";position:absolute;left:50%;bottom:-1px;width:60%;height:2px;background:var(--shu);transform:translateX(-50%);
+  }
+  nav.tabs button small{display:block;font-family:'Crimson Pro',serif;font-size:10px;font-style:italic;color:var(--ink-dim);margin-top:2px;letter-spacing:.1em}
+  nav.tabs button.active small{color:var(--shu-deep)}
+
+  /* Section */
+  section{display:none;animation:fade .3s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2{
+    font-family:'Shippori Mincho',serif;font-size:22px;font-weight:600;
+    margin:32px 0 16px;padding-left:14px;border-left:3px solid var(--shu);color:var(--ink);
+  }
+  h2:first-child{margin-top:0}
+  h3{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:600;color:var(--indigo);margin:22px 0 10px}
+  h3 small{font-family:'Crimson Pro',serif;font-style:italic;font-size:13px;color:var(--ink-dim);font-weight:400;margin-left:8px}
+
+  p.note{
+    background:var(--paper);border-left:3px solid var(--gold);
+    padding:12px 16px;margin:14px 0;font-size:14px;color:var(--ink-soft);
+  }
+  p.warn{
+    background:#fdf3ef;border-left:3px solid var(--shu);
+    padding:12px 16px;margin:14px 0;font-size:14px;color:var(--shu-deep);
+  }
+
+  /* Sentence card */
+  .card{
+    background:var(--paper);border:1px solid var(--line);
+    padding:16px 18px;margin:10px 0;border-radius:2px;
+    display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .card:hover{transform:translateY(-1px);border-color:var(--line-2);box-shadow:var(--shadow)}
+  .card .jp{font-family:'Shippori Mincho',serif;font-size:22px;font-weight:500;color:var(--ink);letter-spacing:.02em;grid-column:1}
+  .card .romaji{font-family:'Crimson Pro',serif;font-style:italic;font-size:14px;color:var(--ink-dim);grid-column:1;letter-spacing:.04em}
+  .card .cn{font-family:'Noto Serif TC',serif;font-size:14px;color:var(--ink-soft);grid-column:1}
+  .card .tag{font-family:'Crimson Pro',serif;font-size:10px;color:var(--shu);text-transform:uppercase;letter-spacing:.2em;padding:2px 6px;border:1px solid var(--shu);align-self:start;grid-column:2;grid-row:1}
+  .play-btn{
+    grid-column:2;grid-row:2/4;align-self:center;
+    background:var(--washi);border:1px solid var(--line-2);width:42px;height:42px;border-radius:50%;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;
+    transition:all .15s;color:var(--shu);
+  }
+  .play-btn:hover{background:var(--shu);color:var(--paper);border-color:var(--shu);transform:scale(1.05)}
+  .play-btn:active{transform:scale(.95)}
+  .play-btn.playing{background:var(--shu);color:var(--paper);border-color:var(--shu);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+
+  /* Pattern explanation block */
+  .pattern-box{
+    background:linear-gradient(to right, var(--paper), var(--washi));
+    border:1px solid var(--line);padding:18px 20px;margin:14px 0 8px;
+  }
+  .pattern-box .formula{
+    font-family:'Shippori Mincho',serif;font-size:20px;color:var(--ink);text-align:center;padding:8px 0;
+  }
+  .pattern-box .formula b{color:var(--shu);font-weight:600;border-bottom:2px solid var(--shu);padding:0 4px}
+  .pattern-box .explain{margin-top:10px;font-size:14px;color:var(--ink-soft)}
+
+  /* Vocab grid */
+  .vocab-section h3{display:flex;align-items:center;gap:12px}
+  .vocab-section h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0 20px}
+  .vocab-item{
+    background:var(--paper);border:1px solid var(--line);padding:12px 14px;
+    display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;cursor:default;
+    transition:all .15s;
+  }
+  .vocab-item:hover{border-color:var(--shu);background:#fef9ed}
+  .vocab-item .jp{font-family:'Shippori Mincho',serif;font-size:18px;font-weight:500;grid-column:1}
+  .vocab-item .romaji{font-family:'Crimson Pro',serif;font-style:italic;font-size:12px;color:var(--ink-dim);grid-column:1}
+  .vocab-item .cn{font-size:13px;color:var(--ink-soft);grid-column:1}
+  .vocab-item .play-btn{width:32px;height:32px;font-size:14px;grid-column:2;grid-row:1/4}
+
+  /* Self-introduction builder */
+  .intro-builder{
+    background:var(--paper);border:1px solid var(--line);padding:20px;margin:16px 0;
+  }
+  .intro-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
+  .intro-form label{display:block;font-size:12px;color:var(--ink-dim);font-family:'Crimson Pro',serif;font-style:italic;margin-bottom:4px;letter-spacing:.1em}
+  .intro-form input,.intro-form select{
+    width:100%;padding:8px 10px;border:1px solid var(--line-2);background:var(--washi);
+    font-family:'Shippori Mincho','Noto Serif TC',serif;font-size:15px;color:var(--ink);
+  }
+  .intro-form input:focus,.intro-form select:focus{outline:none;border-color:var(--shu)}
+  .intro-output{
+    background:var(--washi);padding:18px 22px;border-left:4px solid var(--shu);
+    font-family:'Shippori Mincho',serif;font-size:20px;line-height:2.2;color:var(--ink);
+    position:relative;
+  }
+  .intro-output .romaji-line{font-family:'Crimson Pro',serif;font-style:italic;font-size:13px;color:var(--ink-dim);line-height:1.6;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .intro-output .play-full{
+    position:absolute;top:14px;right:14px;
+    background:var(--shu);color:white;border:none;padding:8px 14px;cursor:pointer;
+    font-family:'Crimson Pro',serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    display:flex;align-items:center;gap:6px;
+  }
+  .intro-output .play-full:hover{background:var(--shu-deep)}
+
+  /* Quiz */
+  .quiz-shell{background:var(--paper);border:1px solid var(--line);padding:0;margin:14px 0}
+  .quiz-header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--washi-2)}
+  .quiz-progress{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft)}
+  .quiz-score{font-family:'Crimson Pro',serif;font-size:14px;color:var(--ink-soft)}
+  .quiz-score b{color:var(--shu);font-size:18px;margin:0 2px}
+  .progress-bar{height:3px;background:var(--line);overflow:hidden}
+  .progress-fill{height:100%;background:var(--shu);transition:width .3s}
+  .quiz-body{padding:24px 22px;min-height:280px}
+  .q-type{font-family:'Crimson Pro',serif;font-style:italic;font-size:12px;color:var(--shu);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  .q-prompt{font-family:'Shippori Mincho',serif;font-size:22px;color:var(--ink);margin-bottom:6px;line-height:1.5}
+  .q-romaji{font-family:'Crimson Pro',serif;font-style:italic;color:var(--ink-dim);font-size:14px;margin-bottom:4px}
+  .q-hint{font-size:14px;color:var(--ink-soft);margin-bottom:20px}
+  .q-listen-btn{
+    background:var(--washi);border:1px solid var(--shu);color:var(--shu);
+    padding:10px 18px;cursor:pointer;font-family:'Shippori Mincho',serif;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+  }
+  .q-listen-btn:hover{background:var(--shu);color:white}
+  .q-options{display:grid;gap:10px}
+  .q-option{
+    background:var(--washi);border:1px solid var(--line-2);padding:12px 16px;cursor:pointer;
+    font-family:'Shippori Mincho','Noto Serif TC',serif;font-size:16px;color:var(--ink);
+    text-align:left;transition:all .15s;display:flex;align-items:center;gap:14px;
+  }
+  .q-option:hover:not(.disabled){border-color:var(--shu);background:#fef9ed;transform:translateX(2px)}
+  .q-option .opt-letter{
+    font-family:'Crimson Pro',serif;font-style:italic;color:var(--ink-dim);
+    width:24px;height:24px;border:1px solid var(--line-2);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+  }
+  .q-option.correct{background:#e8f4e8;border-color:var(--green);color:var(--green)}
+  .q-option.correct .opt-letter{background:var(--green);color:white;border-color:var(--green)}
+  .q-option.wrong{background:#fbe9e5;border-color:var(--red);color:var(--red)}
+  .q-option.wrong .opt-letter{background:var(--red);color:white;border-color:var(--red)}
+  .q-option.disabled{cursor:default;opacity:.7}
+  .q-option.disabled.correct,.q-option.disabled.wrong{opacity:1}
+
+  .q-feedback{margin-top:18px;padding:14px 16px;font-size:14px;display:none}
+  .q-feedback.show{display:block;animation:fade .3s}
+  .q-feedback.correct-fb{background:#e8f4e8;border-left:3px solid var(--green);color:#2d5a2d}
+  .q-feedback.wrong-fb{background:#fbe9e5;border-left:3px solid var(--red);color:#7a2418}
+  .q-feedback b{font-family:'Shippori Mincho',serif;font-size:16px}
+
+  .q-controls{padding:14px 22px;border-top:1px solid var(--line);background:var(--washi-2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{
+    background:var(--shu);color:white;border:none;padding:9px 22px;cursor:pointer;
+    font-family:'Shippori Mincho',serif;font-size:15px;letter-spacing:.05em;
+    transition:background .15s;
+  }
+  .btn:hover{background:var(--shu-deep)}
+  .btn:disabled{background:var(--ink-dim);cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line-2)}
+  .btn-ghost:hover{background:var(--washi);color:var(--ink)}
+
+  .quiz-mode-select{padding:20px 22px}
+  .quiz-mode-select h3{margin-top:0}
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 20px}
+  .mode-card{
+    background:var(--washi);border:1px solid var(--line-2);padding:14px;cursor:pointer;
+    text-align:center;transition:all .15s;
+  }
+  .mode-card:hover{border-color:var(--shu);background:#fef9ed;transform:translateY(-2px)}
+  .mode-card .icon{font-size:24px;margin-bottom:6px}
+  .mode-card .name{font-family:'Shippori Mincho',serif;font-size:15px;color:var(--ink);margin-bottom:4px}
+  .mode-card .desc{font-size:12px;color:var(--ink-dim)}
+  .mode-card.active{border-color:var(--shu);background:#fef9ed}
+  .mode-card.active .name{color:var(--shu)}
+
+  .results-screen{padding:40px 22px;text-align:center}
+  .results-screen .big-score{font-family:'Shippori Mincho',serif;font-size:64px;color:var(--shu);line-height:1;margin-bottom:8px}
+  .results-screen .big-score small{font-size:24px;color:var(--ink-dim)}
+  .results-screen .comment{font-family:'Shippori Mincho',serif;font-size:18px;color:var(--ink);margin:12px 0 20px}
+
+  /* Bonus tab tables */
+  .seiza-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0}
+  .seiza-item{
+    background:var(--paper);border:1px solid var(--line);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  }
+  .seiza-item:hover{border-color:var(--shu);background:#fef9ed}
+  .seiza-item .symbol{font-family:'Shippori Mincho',serif;font-size:18px;color:var(--shu)}
+  .seiza-item .jp{font-family:'Shippori Mincho',serif;font-size:16px}
+  .seiza-item .romaji{font-family:'Crimson Pro',serif;font-style:italic;font-size:11px;color:var(--ink-dim);display:block}
+  .seiza-item .cn{font-size:12px;color:var(--ink-soft)}
+
+  .era-table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--paper)}
+  .era-table th,.era-table td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+  .era-table th{background:var(--washi-2);font-family:'Shippori Mincho',serif;font-weight:600;color:var(--shu);font-size:13px;letter-spacing:.1em}
+  .era-table td{font-size:14px}
+  .era-table td .jp{font-family:'Shippori Mincho',serif;font-size:17px}
+  .era-table td .romaji{font-family:'Crimson Pro',serif;font-style:italic;color:var(--ink-dim);font-size:12px;margin-left:8px}
+  .era-table td .play-btn{width:28px;height:28px;font-size:12px;display:inline-flex;margin-left:8px}
+
+  /* Footer */
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-family:'Crimson Pro',serif;font-style:italic;color:var(--ink-dim);font-size:12px}
+
+  @media (max-width:640px){
+    h1{font-size:28px}
+    .card .jp{font-size:19px}
+    nav.tabs button{min-width:90px;font-size:13px}
+    .vocab-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="kanji-title">だいいっか ・ Lesson 1 ・ 第一課</div>
+  <h1>みんなの にほんご 1</h1>
+  <div class="subtitle">
+    <span>Interactive Study Tool</span>
+    <span class="sep">·</span>
+    <span>平假名 + Rōmaji + 中文 + 朗讀</span>
+  </div>
+  <div class="voice-bar">
+    <label>🔊 にほんごの こえ：
+      <select id="voiceSelect"><option>讀取中…</option></select>
+    </label>
+    <label>はやさ：
+      <input type="range" id="rateSlider" min="0.5" max="1.2" step="0.05" value="0.85">
+      <span class="rate-val" id="rateVal">0.85</span>
+    </label>
+    <span id="voiceStatus"></span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="patterns">句型<small>PATTERNS</small></button>
+  <button data-tab="vocab">單字<small>VOCAB</small></button>
+  <button data-tab="intro">自我介紹<small>INTRO</small></button>
+  <button data-tab="quiz">練習<small>QUIZ</small></button>
+  <button data-tab="bonus">星座・時代<small>BONUS</small></button>
+</nav>
+
+<!-- ============ 句型 ============ -->
+<section id="patterns" class="active">
+
+<h2>① AはBです ── A 是 B</h2>
+<div class="pattern-box">
+  <div class="formula">A <b>は</b> B <b>です</b></div>
+  <div class="explain">「は」當主題助詞時念成 <b>「わ」</b>（wa）。「です」是禮貌斷定，跟長輩、老師、不熟的人講話必用。</div>
+</div>
+<div class="cards" id="cards-aff"></div>
+
+<h2>② 名詞的否定 ── 四種說法</h2>
+<div class="pattern-box">
+  <div class="formula">A <b>は</b> B <b>ではありません</b> / じゃありません / ではないです / じゃないです</div>
+  <div class="explain">由正式 → 口語。「じゃ」是「では」的口語縮音。四個說法意思相同。</div>
+</div>
+<div class="cards" id="cards-neg"></div>
+
+<h2>③ い形容詞的否定 ── 去い加くない</h2>
+<div class="pattern-box">
+  <div class="formula">かわい<b>い</b> → かわい<b>くない</b>（です）</div>
+  <div class="explain">把語尾的「い」拿掉，換成「くない」。要加「です」就變 〜くないです（更禮貌也可說 〜くありません）。</div>
+</div>
+<div class="cards" id="cards-iadj"></div>
+
+<h2>④ 疑問句 ── 句尾加か</h2>
+<div class="pattern-box">
+  <div class="formula">A は B です <b>か？</b></div>
+  <div class="explain">「か」是疑問終助詞。回答用 はい（是） / いいえ（不是） / そうです（沒錯）。</div>
+</div>
+<div class="cards" id="cards-q"></div>
+
+<p class="warn">⚠️ 注意：在日本，直接問陌生人「あなたは にほんじんですか？」會很失禮。建議改成：「あの……、にほんの かたですか？」（「かた」是「ひと」的禮貌說法）</p>
+
+<h2>⑤ の ── 連接名詞（A 的 B）</h2>
+<div class="pattern-box">
+  <div class="formula">名詞A <b>の</b> 名詞B</div>
+  <div class="explain">表「所屬」、「身分」、「所有」等關係。順序是「修飾的東西 の 被修飾的東西」。</div>
+</div>
+<div class="cards" id="cards-no"></div>
+
+<h2>⑥ も ── 也（取代は）</h2>
+<div class="pattern-box">
+  <div class="formula">… <b>も</b> … です</div>
+  <div class="explain">當主題的敘述跟前面一樣，把「は」換成「も」。</div>
+</div>
+<div class="cards" id="cards-mo"></div>
+
+<h2>⑦ 疑問詞 ── だれ・どなた・なんさい・おいくつ</h2>
+<div class="cards" id="cards-qw"></div>
+
+<h2>⑧ 強調用副詞</h2>
+<p class="note">放在形容詞前面用來強調程度。考試 / 跟老師講話 → 用上面四個（ほんとうに・とても・すごく・いちばん）即可。下面四個是口語、職場勿用。</p>
+<div class="vocab-grid" id="adverbs"></div>
+
+</section>
+
+<!-- ============ 單字 ============ -->
+<section id="vocab">
+  <h2>必背單字</h2>
+  <p class="note">點任一卡片右側 🔊 可以聽日語朗讀。所有單字都已標 hiragana + rōmaji + 中文。</p>
+  <div id="vocab-categories"></div>
+</section>
+
+<!-- ============ 自我介紹 ============ -->
+<section id="intro">
+  <h2>自我介紹模板（じこしょうかい）</h2>
+  <p class="note">填入你的資料，下方會即時生成你的自我介紹，並可整段朗讀。整段背起來 = 第一課過關。</p>
+
+  <div class="intro-builder">
+    <div class="intro-form">
+      <div>
+        <label>NAME 名字（平假名）</label>
+        <input id="i-name" value="ちょう しゅうせい" placeholder="例：ちょう しゅうせい">
+      </div>
+      <div>
+        <label>NATIONALITY 國籍</label>
+        <select id="i-nat">
+          <option value="たいわんじん">たいわんじん（台灣人）</option>
+          <option value="にほんじん">にほんじん（日本人）</option>
+          <option value="アメリカじん">アメリカじん（美國人）</option>
+          <option value="ちゅうごくじん">ちゅうごくじん（中國人）</option>
+          <option value="かんこくじん">かんこくじん（韓國人）</option>
+        </select>
+      </div>
+      <div>
+        <label>UNIVERSITY 大學（平假名）</label>
+        <input id="i-univ" value="ちょうごうだいがく" placeholder="例：ちょうごうだいがく（長庚）">
+      </div>
+      <div>
+        <label>STATUS 身分</label>
+        <select id="i-status">
+          <option value="がくせい">がくせい（學生）</option>
+          <option value="きょうし">きょうし（教師）</option>
+          <option value="かいしゃいん">かいしゃいん（公司員工）</option>
+          <option value="こうむいん">こうむいん（公務員）</option>
+        </select>
+      </div>
+      <div>
+        <label>FAVORITE 喜歡的東西（平假名）</label>
+        <input id="i-fav" value="にほんの すし" placeholder="例：にほんの すし">
+      </div>
+      <div>
+        <label>ZODIAC 星座</label>
+        <select id="i-zodiac">
+          <option value="やぎざ">やぎざ（魔羯）</option>
+          <option value="みずがめざ">みずがめざ（水瓶）</option>
+          <option value="うおざ">うおざ（雙魚）</option>
+          <option value="おひつじざ">おひつじざ（牡羊）</option>
+          <option value="おうしざ">おうしざ（金牛）</option>
+          <option value="ふたござ">ふたござ（雙子）</option>
+          <option value="かにざ">かにざ（巨蟹）</option>
+          <option value="ししざ">ししざ（獅子）</option>
+          <option value="おとめざ">おとめざ（處女）</option>
+          <option value="てんびんざ">てんびんざ（天秤）</option>
+          <option value="さそりざ">さそりざ（天蠍）</option>
+          <option value="いてざ">いてざ（射手）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="intro-output">
+      <button class="play-full" id="playIntro">🔊 整段朗讀</button>
+      <div id="introJP"></div>
+      <div class="romaji-line" id="introRomaji"></div>
+    </div>
+  </div>
+
+  <h3>逐句拆解 <small>line by line</small></h3>
+  <div class="cards" id="cards-intro"></div>
+</section>
+
+<!-- ============ 練習 ============ -->
+<section id="quiz">
+  <h2>練習 ── 隨機出題</h2>
+
+  <div class="quiz-shell" id="quizShell">
+    <div class="quiz-mode-select" id="quizSetup">
+      <h3>選擇練習模式</h3>
+      <p class="note">每一輪 10 題，從你勾選的題型中隨機抽。可以複選。</p>
+      <div class="mode-grid" id="modeGrid">
+        <div class="mode-card active" data-mode="transform"><div class="icon">⇄</div><div class="name">句型轉換</div><div class="desc">肯定 ↔ 否定 ↔ 疑問</div></div>
+        <div class="mode-card active" data-mode="particle"><div class="icon">は</div><div class="name">助詞填空</div><div class="desc">は / の / も / か</div></div>
+        <div class="mode-card active" data-mode="iadj"><div class="icon">い</div><div class="name">い形容詞否定</div><div class="desc">かわいい → ?</div></div>
+        <div class="mode-card active" data-mode="vocab"><div class="icon">字</div><div class="name">單字翻譯</div><div class="desc">中 → 日 / 日 → 中</div></div>
+        <div class="mode-card active" data-mode="listen"><div class="icon">🔊</div><div class="name">聽力</div><div class="desc">聽日文選正確句</div></div>
+      </div>
+      <button class="btn" id="startQuiz">開始（はじめる）</button>
+    </div>
+
+    <div id="quizPlay" style="display:none">
+      <div class="quiz-header">
+        <span class="quiz-progress" id="qProgress">1 / 10</span>
+        <span class="quiz-score">SCORE <b id="qScore">0</b>/ <span id="qTotal">10</span></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="qFill" style="width:10%"></div></div>
+      <div class="quiz-body" id="qBody"></div>
+      <div class="quiz-controls">
+        <button class="btn-ghost btn" id="qQuit">退出</button>
+        <button class="btn" id="qNext" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="quizResults" class="results-screen" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ 星座・時代 ============ -->
+<section id="bonus">
+  <h2>星座（せいざ）</h2>
+  <p class="note">問法：「せいざは なんですか？」（你的星座是什麼？） → 回答：「〜ざ です」</p>
+  <div class="seiza-grid" id="seizaGrid"></div>
+
+  <h2>時代（じだい） ── 日本年號</h2>
+  <p class="note">自我介紹進階版會用到：「（年號）（年數）ねん うまれです」＝ 我是〇年生的。例如 へいせい 14 ねん うまれです（平成 14 年生）。</p>
+  <table class="era-table" id="eraTable"></table>
+
+  <h2>常用國籍</h2>
+  <div class="vocab-grid" id="natGrid"></div>
+</section>
+
+<footer>
+  © Lesson 1 Practice Tool — built for しゅうせい ・ Hiragana + Rōmaji + TTS<br>
+  使用瀏覽器內建語音合成。建議 Chrome / Edge / Safari。
+</footer>
+
+</div>
+
+<script>
+/* ================================================================
+   DATA
+   ================================================================ */
+
+// --- 句型例句 ---
+const dataAff = [
+  {jp:'わたしは たいわんじんです。', romaji:'watashi wa taiwanjin desu.', cn:'我是台灣人。', tag:'肯定'},
+  {jp:'せんせいは にほんじんです。', romaji:'sensei wa nihonjin desu.', cn:'老師是日本人。', tag:'肯定'},
+  {jp:'わたしは かいしゃいんです。', romaji:'watashi wa kaishain desu.', cn:'我是公司員工。', tag:'肯定'},
+  {jp:'にほんごは おもしろいです。', romaji:'nihongo wa omoshiroi desu.', cn:'日文很有趣。', tag:'い形容詞'},
+  {jp:'にほんごは ほんとうに おもしろいです。', romaji:'nihongo wa hontouni omoshiroi desu.', cn:'日文真的很有趣。', tag:'+ 副詞'},
+];
+
+const dataNeg = [
+  {jp:'わたしは せんせいでは ありません。', romaji:'watashi wa sensei dewa arimasen.', cn:'我不是老師。（最正式）', tag:'ではありません'},
+  {jp:'わたしは せんせいじゃ ありません。', romaji:'watashi wa sensei ja arimasen.', cn:'我不是老師。（正式口語）', tag:'じゃありません'},
+  {jp:'わたしは せんせいでは ないです。', romaji:'watashi wa sensei dewa nai desu.', cn:'我不是老師。（口語）', tag:'ではないです'},
+  {jp:'わたしは せんせいじゃ ないです。', romaji:'watashi wa sensei ja nai desu.', cn:'我不是老師。（最口語）', tag:'じゃないです'},
+  {jp:'わたしは にほんじんでは ありません。', romaji:'watashi wa nihonjin dewa arimasen.', cn:'我不是日本人。', tag:'例'},
+];
+
+const dataIadj = [
+  {jp:'かのじょは かわいくないです。', romaji:'kanojo wa kawaikunai desu.', cn:'她不可愛。', tag:'～くないです'},
+  {jp:'しおラーメンは おいしくないです。', romaji:'shio raamen wa oishikunai desu.', cn:'鹽味拉麵不好吃。', tag:'～くないです'},
+  {jp:'にほんごは むずかしくないです。', romaji:'nihongo wa muzukashikunai desu.', cn:'日文不難。', tag:'～くないです'},
+  {jp:'にほんごは ぜんぜん むずかしくありません。', romaji:'nihongo wa zenzen muzukashiku arimasen.', cn:'日文完全不難。（更正式）', tag:'～くありません'},
+];
+
+const dataQ = [
+  {jp:'せんせいは にほんじんですか？', romaji:'sensei wa nihonjin desu ka?', cn:'老師是日本人嗎？', tag:'疑問'},
+  {jp:'はい、にほんじんです。', romaji:'hai, nihonjin desu.', cn:'是的，是日本人。', tag:'はい'},
+  {jp:'いいえ、にほんじんでは ありません。', romaji:'iie, nihonjin dewa arimasen.', cn:'不，不是日本人。', tag:'いいえ'},
+  {jp:'いいえ、たいわんじんです。', romaji:'iie, taiwanjin desu.', cn:'不，是台灣人。（直接說正確答案）', tag:'いいえ'},
+  {jp:'そうです。', romaji:'sou desu.', cn:'沒錯。', tag:'同意'},
+  {jp:'あの、にほんの かたですか？', romaji:'ano, nihon no kata desu ka?', cn:'請問，您是日本人嗎？（最有禮貌）', tag:'禮貌'},
+];
+
+const dataNo = [
+  {jp:'かれは ヒタチの しゃいんです。', romaji:'kare wa hitachi no shain desu.', cn:'他是 HITACHI 的員工。', tag:'の'},
+  {jp:'わたしは げんちだいがくの がくせいです。', romaji:'watashi wa genchi daigaku no gakusei desu.', cn:'我是元智大學的學生。', tag:'の'},
+  {jp:'ちょうごうだいがくの いがくせいです。', romaji:'chougou daigaku no igakusei desu.', cn:'（我是）長庚大學的醫學系學生。', tag:'の'},
+  {jp:'にほんの すしが すきです。', romaji:'nihon no sushi ga suki desu.', cn:'我喜歡日本壽司。', tag:'の + が好き'},
+];
+
+const dataMo = [
+  {jp:'すずきいちろうは にほんじんです。', romaji:'suzuki ichirou wa nihonjin desu.', cn:'鈴木一郎是日本人。', tag:'は'},
+  {jp:'アラシの さくらいしょうも にほんじんです。', romaji:'arashi no sakurai shou mo nihonjin desu.', cn:'嵐的櫻井翔也是日本人。', tag:'も'},
+  {jp:'わたしも がくせいです。', romaji:'watashi mo gakusei desu.', cn:'我也是學生。', tag:'も'},
+];
+
+const dataQw = [
+  {jp:'あの ひとは だれですか？', romaji:'ano hito wa dare desu ka?', cn:'那個人是誰？', tag:'だれ'},
+  {jp:'あの かたは どなたですか？', romaji:'ano kata wa donata desu ka?', cn:'那位是哪位？（禮貌）', tag:'どなた'},
+  {jp:'たろうちゃんは なんさいですか？', romaji:'tarou-chan wa nansai desu ka?', cn:'小太郎幾歲？', tag:'なんさい'},
+  {jp:'きゅうさいです。', romaji:'kyuusai desu.', cn:'9 歲。', tag:'回答'},
+  {jp:'おなまえは なんですか？', romaji:'o-namae wa nan desu ka?', cn:'您叫什麼名字？', tag:'なん'},
+];
+
+const adverbs = [
+  {jp:'ほんとうに', romaji:'hontouni', cn:'真的', tag:'⭕ 正式'},
+  {jp:'とても', romaji:'totemo', cn:'非常', tag:'⭕ 正式'},
+  {jp:'すごく', romaji:'sugoku', cn:'非常', tag:'⭕ 正式'},
+  {jp:'いちばん', romaji:'ichiban', cn:'最', tag:'⭕ 正式'},
+  {jp:'めっちゃ', romaji:'meccha', cn:'超', tag:'⚠ 口語'},
+  {jp:'ちょう', romaji:'chou', cn:'超', tag:'⚠ 口語'},
+  {jp:'げき', romaji:'geki', cn:'激', tag:'⚠ 口語'},
+  {jp:'まじ', romaji:'maji', cn:'真的', tag:'⚠ 口語'},
+];
+
+// --- 單字 ---
+const vocabCats = [
+  {name:'身分・人物 〜 People', items:[
+    {jp:'わたし', romaji:'watashi', cn:'我'},
+    {jp:'せんせい', romaji:'sensei', cn:'老師'},
+    {jp:'がくせい', romaji:'gakusei', cn:'學生'},
+    {jp:'かいしゃいん', romaji:'kaishain', cn:'公司員工'},
+    {jp:'こうむいん', romaji:'koumuin', cn:'公務員'},
+    {jp:'きょうし', romaji:'kyoushi', cn:'教師'},
+    {jp:'いしゃ', romaji:'isha', cn:'醫生'},
+    {jp:'ひと', romaji:'hito', cn:'人'},
+    {jp:'かた', romaji:'kata', cn:'位（禮貌）'},
+    {jp:'かれ', romaji:'kare', cn:'他'},
+    {jp:'かのじょ', romaji:'kanojo', cn:'她／女朋友'},
+    {jp:'ともだち', romaji:'tomodachi', cn:'朋友'},
+  ]},
+  {name:'國籍 〜 Nationality', items:[
+    {jp:'にほんじん', romaji:'nihonjin', cn:'日本人'},
+    {jp:'たいわんじん', romaji:'taiwanjin', cn:'台灣人'},
+    {jp:'ちゅうごくじん', romaji:'chuugokujin', cn:'中國人'},
+    {jp:'かんこくじん', romaji:'kankokujin', cn:'韓國人'},
+    {jp:'アメリカじん', romaji:'amerikajin', cn:'美國人'},
+  ]},
+  {name:'い形容詞 〜 i-Adjectives', items:[
+    {jp:'おもしろい', romaji:'omoshiroi', cn:'有趣'},
+    {jp:'かわいい', romaji:'kawaii', cn:'可愛'},
+    {jp:'おいしい', romaji:'oishii', cn:'好吃'},
+    {jp:'うまい', romaji:'umai', cn:'好吃（口語）'},
+    {jp:'むずかしい', romaji:'muzukashii', cn:'難'},
+    {jp:'やさしい', romaji:'yasashii', cn:'簡單／溫柔'},
+    {jp:'きもい', romaji:'kimoi', cn:'噁心（口語）'},
+    {jp:'うるさい', romaji:'urusai', cn:'吵'},
+  ]},
+  {name:'な形容詞 〜 na-Adjectives', items:[
+    {jp:'かんたん', romaji:'kantan', cn:'簡單'},
+    {jp:'すき', romaji:'suki', cn:'喜歡'},
+    {jp:'きらい', romaji:'kirai', cn:'討厭'},
+    {jp:'だいすき', romaji:'daisuki', cn:'超喜歡'},
+    {jp:'だいきらい', romaji:'daikirai', cn:'超討厭'},
+    {jp:'まあまあ', romaji:'maamaa', cn:'還好'},
+    {jp:'しんせつ', romaji:'shinsetsu', cn:'親切'},
+  ]},
+  {name:'疑問詞 〜 Question Words', items:[
+    {jp:'だれ', romaji:'dare', cn:'誰'},
+    {jp:'どなた', romaji:'donata', cn:'哪位（禮貌）'},
+    {jp:'なん', romaji:'nan', cn:'什麼'},
+    {jp:'なんさい', romaji:'nansai', cn:'幾歲'},
+    {jp:'おいくつ', romaji:'oikutsu', cn:'年紀多大（禮貌）'},
+  ]},
+  {name:'打招呼 〜 Greetings', items:[
+    {jp:'はじめまして', romaji:'hajimemashite', cn:'初次見面'},
+    {jp:'どうぞ よろしく', romaji:'douzo yoroshiku', cn:'請多多指教'},
+    {jp:'おねがいします', romaji:'onegaishimasu', cn:'拜託（您）了'},
+    {jp:'はい', romaji:'hai', cn:'是'},
+    {jp:'いいえ', romaji:'iie', cn:'不'},
+    {jp:'そうです', romaji:'sou desu', cn:'沒錯'},
+  ]},
+];
+
+// --- 自我介紹拆解 ---
+const introLines = [
+  {jp:'はじめまして。', romaji:'hajimemashite.', cn:'初次見面。'},
+  {jp:'ちょう しゅうせいです。', romaji:'chou shuusei desu.', cn:'我是張修齊。'},
+  {jp:'たいわんじんです。', romaji:'taiwanjin desu.', cn:'我是台灣人。'},
+  {jp:'ちょうごうだいがくの がくせいです。', romaji:'chougou daigaku no gakusei desu.', cn:'我是長庚大學的學生。'},
+  {jp:'にほんの すしが すきです。', romaji:'nihon no sushi ga suki desu.', cn:'我喜歡日本壽司。'},
+  {jp:'せいざは かにざです。', romaji:'seiza wa kaniza desu.', cn:'星座是巨蟹座。'},
+  {jp:'どうぞ よろしく おねがいします。', romaji:'douzo yoroshiku onegaishimasu.', cn:'請多多指教。'},
+];
+
+// --- 星座 ---
+const seiza = [
+  {sym:'♑', jp:'やぎざ', romaji:'yagiza', cn:'魔羯'},
+  {sym:'♒', jp:'みずがめざ', romaji:'mizugameza', cn:'水瓶'},
+  {sym:'♓', jp:'うおざ', romaji:'uoza', cn:'雙魚'},
+  {sym:'♈', jp:'おひつじざ', romaji:'ohitsujiza', cn:'牡羊'},
+  {sym:'♉', jp:'おうしざ', romaji:'oushiza', cn:'金牛'},
+  {sym:'♊', jp:'ふたござ', romaji:'futagoza', cn:'雙子'},
+  {sym:'♋', jp:'かにざ', romaji:'kaniza', cn:'巨蟹'},
+  {sym:'♌', jp:'ししざ', romaji:'shishiza', cn:'獅子'},
+  {sym:'♍', jp:'おとめざ', romaji:'otomeza', cn:'處女'},
+  {sym:'♎', jp:'てんびんざ', romaji:'tenbinza', cn:'天秤'},
+  {sym:'♏', jp:'さそりざ', romaji:'sasoriza', cn:'天蠍'},
+  {sym:'♐', jp:'いてざ', romaji:'iteza', cn:'射手'},
+];
+
+// --- 年號 ---
+const eras = [
+  {jp:'えど', romaji:'edo', cn:'江戶', range:'1615 – 1868'},
+  {jp:'めいじ', romaji:'meiji', cn:'明治', range:'1868 – 1912'},
+  {jp:'たいしょう', romaji:'taishou', cn:'大正', range:'1912 – 1926'},
+  {jp:'しょうわ', romaji:'shouwa', cn:'昭和', range:'1926 – 1989'},
+  {jp:'へいせい', romaji:'heisei', cn:'平成', range:'1989 – 2019'},
+  {jp:'れいわ', romaji:'reiwa', cn:'令和', range:'2019 – '},
+];
+
+/* ================================================================
+   TTS (text-to-speech) using browser Web Speech API
+   ================================================================ */
+let japaneseVoices = [];
+let selectedVoiceURI = null;
+let currentRate = 0.85;
+let currentBtn = null;
+
+function loadVoices(){
+  const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  japaneseVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+  const sel = document.getElementById('voiceSelect');
+  const status = document.getElementById('voiceStatus');
+  sel.innerHTML = '';
+  if(japaneseVoices.length === 0){
+    sel.innerHTML = '<option>(無日文語音)</option>';
+    status.textContent = '⚠ 系統未安裝日文 TTS';
+    return;
+  }
+  japaneseVoices.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v.voiceURI;
+    opt.textContent = v.name + ' (' + v.lang + ')';
+    sel.appendChild(opt);
+  });
+  // Prefer Google or Kyoko / Otoya
+  const preferred = japaneseVoices.find(v => /google|kyoko|otoya|haruka/i.test(v.name));
+  selectedVoiceURI = (preferred || japaneseVoices[0]).voiceURI;
+  sel.value = selectedVoiceURI;
+  status.textContent = '✓ ' + japaneseVoices.length + ' 個日文聲音可用';
+}
+
+if(window.speechSynthesis){
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+} else {
+  document.getElementById('voiceStatus').textContent = '⚠ 此瀏覽器不支援 TTS';
+}
+
+document.getElementById('voiceSelect').addEventListener('change', e => {
+  selectedVoiceURI = e.target.value;
+});
+
+const rateSlider = document.getElementById('rateSlider');
+const rateVal = document.getElementById('rateVal');
+rateSlider.addEventListener('input', e => {
+  currentRate = parseFloat(e.target.value);
+  rateVal.textContent = currentRate.toFixed(2);
+});
+
+function speak(text, btn){
+  if(!window.speechSynthesis){ alert('此瀏覽器不支援語音合成。請使用 Chrome / Edge / Safari。'); return; }
+  speechSynthesis.cancel();
+  if(currentBtn){ currentBtn.classList.remove('playing'); }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = currentRate;
+  const voice = japaneseVoices.find(v => v.voiceURI === selectedVoiceURI);
+  if(voice) u.voice = voice;
+  if(btn){
+    btn.classList.add('playing');
+    currentBtn = btn;
+    u.onend = () => { btn.classList.remove('playing'); if(currentBtn===btn) currentBtn=null; };
+    u.onerror = () => { btn.classList.remove('playing'); };
+  }
+  speechSynthesis.speak(u);
+}
+
+/* ================================================================
+   RENDER
+   ================================================================ */
+function makeCard(d){
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML =
+    '<div class="jp">' + d.jp + '</div>' +
+    '<div class="romaji">' + d.romaji + '</div>' +
+    '<div class="cn">' + d.cn + '</div>' +
+    (d.tag ? '<div class="tag">' + d.tag + '</div>' : '') +
+    '<button class="play-btn" title="朗讀">🔊</button>';
+  c.querySelector('.play-btn').addEventListener('click', e => speak(d.jp, e.currentTarget));
+  return c;
+}
+function fillCards(id, arr){
+  const el = document.getElementById(id);
+  arr.forEach(d => el.appendChild(makeCard(d)));
+}
+fillCards('cards-aff', dataAff);
+fillCards('cards-neg', dataNeg);
+fillCards('cards-iadj', dataIadj);
+fillCards('cards-q', dataQ);
+fillCards('cards-no', dataNo);
+fillCards('cards-mo', dataMo);
+fillCards('cards-qw', dataQw);
+fillCards('cards-intro', introLines);
+
+// --- adverbs grid ---
+function makeVocab(d){
+  const c = document.createElement('div');
+  c.className = 'vocab-item';
+  c.innerHTML =
+    '<div class="jp">' + d.jp + '</div>' +
+    '<div class="romaji">' + d.romaji + '</div>' +
+    '<div class="cn">' + (d.tag ? '<span style="color:var(--shu);font-size:11px;margin-right:6px">'+d.tag+'</span>' : '') + d.cn + '</div>' +
+    '<button class="play-btn" title="朗讀">🔊</button>';
+  c.querySelector('.play-btn').addEventListener('click', e => speak(d.jp, e.currentTarget));
+  return c;
+}
+const advEl = document.getElementById('adverbs');
+adverbs.forEach(d => advEl.appendChild(makeVocab(d)));
+
+// --- vocab categories ---
+const vocabRoot = document.getElementById('vocab-categories');
+vocabCats.forEach(cat => {
+  const wrap = document.createElement('div');
+  wrap.className = 'vocab-section';
+  const h = document.createElement('h3');
+  h.textContent = cat.name;
+  wrap.appendChild(h);
+  const grid = document.createElement('div');
+  grid.className = 'vocab-grid';
+  cat.items.forEach(d => grid.appendChild(makeVocab(d)));
+  wrap.appendChild(grid);
+  vocabRoot.appendChild(wrap);
+});
+
+// --- 星座 ---
+const seizaEl = document.getElementById('seizaGrid');
+seiza.forEach(s => {
+  const el = document.createElement('div');
+  el.className = 'seiza-item';
+  el.innerHTML =
+    '<div><div class="symbol">'+s.sym+' '+s.jp+'</div><span class="romaji">'+s.romaji+'</span><span class="cn"> · '+s.cn+'</span></div>'+
+    '<button class="play-btn" title="朗讀">🔊</button>';
+  el.querySelector('.play-btn').addEventListener('click', ev => speak(s.jp+'です', ev.currentTarget));
+  seizaEl.appendChild(el);
+});
+
+// --- 年號表 ---
+const eraTbl = document.getElementById('eraTable');
+eraTbl.innerHTML = '<thead><tr><th>年號</th><th>讀法</th><th>中文</th><th>區間</th></tr></thead><tbody></tbody>';
+const tb = eraTbl.querySelector('tbody');
+eras.forEach(e => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    '<td><span class="jp">'+e.jp+'</span> <button class="play-btn" title="朗讀">🔊</button></td>'+
+    '<td><span class="romaji">'+e.romaji+'</span></td>'+
+    '<td>'+e.cn+'</td>'+
+    '<td style="font-family:JetBrains Mono,monospace;font-size:13px;color:var(--ink-dim)">'+e.range+'</td>';
+  tr.querySelector('.play-btn').addEventListener('click', ev => speak(e.jp, ev.currentTarget));
+  tb.appendChild(tr);
+});
+
+// --- 國籍快查 ---
+const natGrid = document.getElementById('natGrid');
+vocabCats[1].items.forEach(d => natGrid.appendChild(makeVocab(d)));
+
+/* ================================================================
+   TABS
+   ================================================================ */
+document.querySelectorAll('nav.tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ================================================================
+   SELF-INTRODUCTION BUILDER
+   ================================================================ */
+function renderIntro(){
+  const name = document.getElementById('i-name').value || '＿＿';
+  const nat = document.getElementById('i-nat').value;
+  const univ = document.getElementById('i-univ').value || '＿＿';
+  const status = document.getElementById('i-status').value;
+  const fav = document.getElementById('i-fav').value || '＿＿';
+  const zodiac = document.getElementById('i-zodiac').value;
+
+  // simple romaji map for inputs (only for the dropdowns we know)
+  const natR = {
+    'たいわんじん':'taiwanjin', 'にほんじん':'nihonjin',
+    'アメリカじん':'amerikajin', 'ちゅうごくじん':'chuugokujin', 'かんこくじん':'kankokujin'
+  };
+  const statusR = {
+    'がくせい':'gakusei', 'きょうし':'kyoushi',
+    'かいしゃいん':'kaishain', 'こうむいん':'koumuin'
+  };
+  const zodiacR = {
+    'やぎざ':'yagiza','みずがめざ':'mizugameza','うおざ':'uoza','おひつじざ':'ohitsujiza',
+    'おうしざ':'oushiza','ふたござ':'futagoza','かにざ':'kaniza','ししざ':'shishiza',
+    'おとめざ':'otomeza','てんびんざ':'tenbinza','さそりざ':'sasoriza','いてざ':'iteza'
+  };
+
+  const jp =
+    'はじめまして。<br>' +
+    name + 'です。<br>' +
+    nat + 'です。<br>' +
+    univ + 'の ' + status + 'です。<br>' +
+    fav + 'が すきです。<br>' +
+    'せいざは ' + zodiac + 'です。<br>' +
+    'どうぞ よろしく おねがいします。';
+
+  const romaji =
+    'hajimemashite. ' +
+    '[name] desu. ' +
+    natR[nat] + ' desu. ' +
+    '[university] no ' + statusR[status] + ' desu. ' +
+    '[favorite] ga suki desu. ' +
+    'seiza wa ' + zodiacR[zodiac] + ' desu. ' +
+    'douzo yoroshiku onegaishimasu.';
+
+  document.getElementById('introJP').innerHTML = jp;
+  document.getElementById('introRomaji').textContent = romaji;
+}
+['i-name','i-nat','i-univ','i-status','i-fav','i-zodiac'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderIntro);
+  document.getElementById(id).addEventListener('change', renderIntro);
+});
+renderIntro();
+document.getElementById('playIntro').addEventListener('click', e => {
+  const name = document.getElementById('i-name').value || '';
+  const nat = document.getElementById('i-nat').value;
+  const univ = document.getElementById('i-univ').value || '';
+  const status = document.getElementById('i-status').value;
+  const fav = document.getElementById('i-fav').value || '';
+  const zodiac = document.getElementById('i-zodiac').value;
+  const text =
+    'はじめまして。' +
+    name + 'です。' +
+    nat + 'です。' +
+    univ + 'の ' + status + 'です。' +
+    fav + 'が すきです。' +
+    'せいざは ' + zodiac + 'です。' +
+    'どうぞ よろしく おねがいします。';
+  speak(text, e.currentTarget);
+});
+
+/* ================================================================
+   QUIZ ENGINE
+   ================================================================ */
+
+// ---- Question generators ----
+const QGEN = {
+  // Pattern transformation
+  transform(){
+    const bases = [
+      {aff:'わたしは たいわんじんです。', neg:'わたしは たいわんじんでは ありません。', q:'わたしは たいわんじんですか？'},
+      {aff:'せんせいは にほんじんです。', neg:'せんせいは にほんじんでは ありません。', q:'せんせいは にほんじんですか？'},
+      {aff:'かれは いしゃです。', neg:'かれは いしゃでは ありません。', q:'かれは いしゃですか？'},
+      {aff:'かのじょは がくせいです。', neg:'かのじょは がくせいでは ありません。', q:'かのじょは がくせいですか？'},
+      {aff:'たろうちゃんは きゅうさいです。', neg:'たろうちゃんは きゅうさいでは ありません。', q:'たろうちゃんは きゅうさいですか？'},
+    ];
+    const base = bases[Math.floor(Math.random()*bases.length)];
+    const dirs = [
+      {from:'aff', to:'neg', label:'把這個肯定句改成否定句'},
+      {from:'aff', to:'q', label:'把這個肯定句改成疑問句'},
+      {from:'neg', to:'aff', label:'把這個否定句改成肯定句'},
+      {from:'q', to:'aff', label:'把這個疑問句改成肯定句（回答「是」）'},
+    ];
+    const dir = dirs[Math.floor(Math.random()*dirs.length)];
+    const correct = base[dir.to];
+    // wrong options: pick from other bases & transformations
+    const pool = new Set([correct]);
+    while(pool.size < 4){
+      const b2 = bases[Math.floor(Math.random()*bases.length)];
+      const k = ['aff','neg','q'][Math.floor(Math.random()*3)];
+      pool.add(b2[k]);
+    }
+    return {
+      type:'句型轉換',
+      prompt: base[dir.from],
+      promptRomaji: '',
+      hint: dir.label,
+      options: shuffle([...pool]),
+      correct
+    };
+  },
+
+  particle(){
+    const items = [
+      {sent:'わたし＿＿ たいわんじんです。', ans:'は', explain:'主題助詞「は」（念 wa）'},
+      {sent:'これは わたし＿＿ ほんです。', ans:'の', explain:'「の」連接名詞，「我的書」'},
+      {sent:'かれは にほんじんです。かのじょ＿＿ にほんじんです。', ans:'も', explain:'「も」表「也」，取代「は」'},
+      {sent:'たろうちゃんは なんさいです＿＿', ans:'か', explain:'句尾「か」表疑問'},
+      {sent:'わたしは にほんの すし＿＿ すきです。', ans:'が', explain:'「すき／きらい」前面用「が」'},
+      {sent:'せんせい＿＿ にほんじんですか？', ans:'は', explain:'主題助詞「は」'},
+      {sent:'ヒタチ＿＿ しゃいんです。', ans:'の', explain:'「の」表所屬'},
+    ];
+    const it = items[Math.floor(Math.random()*items.length)];
+    const opts = shuffle(['は','の','も','が','か'].filter((p,i,arr) => arr.indexOf(p)===i)).slice(0,4);
+    if(!opts.includes(it.ans)) opts[0] = it.ans;
+    return {
+      type:'助詞填空',
+      prompt: it.sent,
+      hint: '選擇正確的助詞填入空格',
+      options: shuffle(opts),
+      correct: it.ans,
+      explain: it.explain
+    };
+  },
+
+  iadj(){
+    const adjs = [
+      {jp:'かわいい', neg:'かわいくない'},
+      {jp:'おいしい', neg:'おいしくない'},
+      {jp:'おもしろい', neg:'おもしろくない'},
+      {jp:'むずかしい', neg:'むずかしくない'},
+      {jp:'うるさい', neg:'うるさくない'},
+      {jp:'やさしい', neg:'やさしくない'},
+      {jp:'うまい', neg:'うまくない'},
+    ];
+    const a = adjs[Math.floor(Math.random()*adjs.length)];
+    // wrong options
+    const wrongs = [
+      a.jp.slice(0,-1) + 'いない',     // 加 ない 不去 い
+      a.jp + 'では ない',              // 用名詞否定
+      a.jp.slice(0,-1) + 'じゃ ない',   // 用名詞否定
+    ];
+    return {
+      type:'い形容詞否定',
+      prompt: a.jp + ' → ？',
+      hint: '把這個い形容詞變成否定形',
+      options: shuffle([a.neg, ...wrongs]),
+      correct: a.neg,
+      explain: '規則：い形容詞 → 去掉「い」+「くない」'
+    };
+  },
+
+  vocab(){
+    // pick random vocab
+    const all = [].concat(...vocabCats.map(c=>c.items)).concat(adverbs);
+    const target = all[Math.floor(Math.random()*all.length)];
+    const dir = Math.random() < 0.5 ? 'cn2jp' : 'jp2cn';
+    if(dir === 'cn2jp'){
+      // 中 → 日
+      const opts = new Set([target.jp]);
+      while(opts.size < 4){ opts.add(all[Math.floor(Math.random()*all.length)].jp); }
+      return {
+        type:'單字（中 → 日）',
+        prompt: target.cn,
+        hint: '請選出對應的日語（平假名）',
+        options: shuffle([...opts]),
+        correct: target.jp,
+        explain: target.jp + ' = ' + target.romaji + ' = ' + target.cn
+      };
+    } else {
+      const opts = new Set([target.cn]);
+      while(opts.size < 4){ opts.add(all[Math.floor(Math.random()*all.length)].cn); }
+      return {
+        type:'單字（日 → 中）',
+        prompt: target.jp,
+        promptRomaji: target.romaji,
+        hint: '請選出對應的中文',
+        options: shuffle([...opts]),
+        correct: target.cn,
+        explain: target.jp + ' = ' + target.romaji + ' = ' + target.cn
+      };
+    }
+  },
+
+  listen(){
+    // play a sentence and ask which one was said
+    const pool = [...dataAff, ...dataNeg, ...dataQ, ...dataNo, ...dataMo, ...introLines];
+    const target = pool[Math.floor(Math.random()*pool.length)];
+    const opts = new Set([target.jp]);
+    while(opts.size < 4){ opts.add(pool[Math.floor(Math.random()*pool.length)].jp); }
+    return {
+      type:'聽力',
+      isListen: true,
+      audioText: target.jp,
+      hint: '按播放鍵聽日語，選出你聽到的句子',
+      options: shuffle([...opts]),
+      correct: target.jp,
+      explain: target.jp + ' （' + target.romaji + '） — ' + target.cn
+    };
+  },
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+// ---- Quiz state ----
+const quizState = {
+  modes: ['transform','particle','iadj','vocab','listen'],
+  total: 10,
+  current: 0,
+  score: 0,
+  q: null
+};
+
+// Mode card toggling
+document.querySelectorAll('#modeGrid .mode-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('active');
+  });
+});
+
+document.getElementById('startQuiz').addEventListener('click', () => {
+  const selected = [...document.querySelectorAll('#modeGrid .mode-card.active')].map(c => c.dataset.mode);
+  if(selected.length === 0){ alert('請至少選一個練習模式'); return; }
+  quizState.modes = selected;
+  quizState.current = 0;
+  quizState.score = 0;
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizPlay').style.display='block';
+  document.getElementById('quizResults').style.display='none';
+  document.getElementById('qTotal').textContent = quizState.total;
+  nextQuestion();
+});
+
+function nextQuestion(){
+  if(quizState.current >= quizState.total){
+    showResults();
+    return;
+  }
+  const mode = quizState.modes[Math.floor(Math.random()*quizState.modes.length)];
+  const q = QGEN[mode]();
+  quizState.q = q;
+  quizState.current++;
+
+  document.getElementById('qProgress').textContent = quizState.current + ' / ' + quizState.total;
+  document.getElementById('qFill').style.width = (quizState.current / quizState.total * 100) + '%';
+  document.getElementById('qScore').textContent = quizState.score;
+  document.getElementById('qNext').disabled = true;
+  document.getElementById('qNext').textContent = (quizState.current === quizState.total) ? '看結果 →' : '下一題 →';
+
+  const body = document.getElementById('qBody');
+  body.innerHTML = '';
+
+  const typeEl = document.createElement('div'); typeEl.className='q-type'; typeEl.textContent=q.type;
+  body.appendChild(typeEl);
+
+  if(q.isListen){
+    const btn = document.createElement('button');
+    btn.className = 'q-listen-btn';
+    btn.innerHTML = '🔊 播放（もう いちど）';
+    btn.addEventListener('click', e => speak(q.audioText, e.currentTarget));
+    body.appendChild(btn);
+    // auto play once
+    setTimeout(() => speak(q.audioText, btn), 200);
+  } else {
+    const promptEl = document.createElement('div'); promptEl.className='q-prompt'; promptEl.textContent = q.prompt;
+    body.appendChild(promptEl);
+    if(q.promptRomaji){
+      const r = document.createElement('div'); r.className='q-romaji'; r.textContent = q.promptRomaji;
+      body.appendChild(r);
+    }
+  }
+
+  const hint = document.createElement('div'); hint.className='q-hint'; hint.textContent = q.hint;
+  body.appendChild(hint);
+
+  const optsEl = document.createElement('div'); optsEl.className='q-options';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-option';
+    btn.innerHTML = '<div class="opt-letter">'+String.fromCharCode(65+i)+'</div><div>'+opt+'</div>';
+    btn.addEventListener('click', () => handleAnswer(btn, opt));
+    optsEl.appendChild(btn);
+  });
+  body.appendChild(optsEl);
+
+  const fb = document.createElement('div'); fb.className='q-feedback'; fb.id='qFeedback';
+  body.appendChild(fb);
+}
+
+function handleAnswer(btn, ans){
+  const correct = quizState.q.correct;
+  const allBtns = document.querySelectorAll('.q-option');
+  allBtns.forEach(b => {
+    b.classList.add('disabled');
+    const text = b.querySelector('div:last-child').textContent;
+    if(text === correct) b.classList.add('correct');
+  });
+  const fb = document.getElementById('qFeedback');
+  if(ans === correct){
+    quizState.score++;
+    document.getElementById('qScore').textContent = quizState.score;
+    fb.className = 'q-feedback show correct-fb';
+    fb.innerHTML = '<b>✓ 正解！</b>' + (quizState.q.explain ? '<br>'+quizState.q.explain : '');
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'q-feedback show wrong-fb';
+    fb.innerHTML = '<b>✗ 不對</b><br>正確答案：<b>' + correct + '</b>' + (quizState.q.explain ? '<br>'+quizState.q.explain : '');
+  }
+  document.getElementById('qNext').disabled = false;
+}
+
+document.getElementById('qNext').addEventListener('click', nextQuestion);
+
+document.getElementById('qQuit').addEventListener('click', () => {
+  if(confirm('確定要退出這一輪嗎？')){
+    document.getElementById('quizPlay').style.display='none';
+    document.getElementById('quizSetup').style.display='block';
+  }
+});
+
+function showResults(){
+  document.getElementById('quizPlay').style.display='none';
+  const r = document.getElementById('quizResults');
+  r.style.display='block';
+  const pct = Math.round(quizState.score / quizState.total * 100);
+  let comment = '';
+  if(pct === 100) comment = 'パーフェクト！第一課バッチリ ✿';
+  else if(pct >= 80) comment = 'すごい！もう一回 で 完璧。';
+  else if(pct >= 60) comment = 'まあまあです。再複習一下助詞跟否定形。';
+  else if(pct >= 40) comment = '加油！先把句型那一頁再讀一次。';
+  else comment = 'ファイト！從句型 ① 開始重新讀一次。';
+  r.innerHTML =
+    '<div class="big-score">' + quizState.score + '<small> / ' + quizState.total + '</small></div>'+
+    '<div style="font-family:Crimson Pro,serif;font-style:italic;color:var(--ink-dim);margin-bottom:4px">'+pct+'%</div>'+
+    '<div class="comment">'+comment+'</div>'+
+    '<button class="btn" id="restartBtn">もう いちど（再來一輪）</button>'+
+    '<button class="btn btn-ghost" id="changeBtn" style="margin-left:10px">變更模式</button>';
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    quizState.current = 0;
+    quizState.score = 0;
+    document.getElementById('quizPlay').style.display='block';
+    r.style.display='none';
+    nextQuestion();
+  });
+  document.getElementById('changeBtn').addEventListener('click', () => {
+    document.getElementById('quizSetup').style.display='block';
+    r.style.display='none';
+  });
+}
+
+</script>
+</body>
+</html>
